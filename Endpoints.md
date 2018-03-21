@@ -1,56 +1,45 @@
-# API Endpoints Call for Flask Application
+# API Endpoints in the Flask App
 
-<_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
+## 1. 
 
-## URL
+<Description>
 
-<_The URL Structure (path only, no root url)_>
+**URL**  
+`/` 
 
-## Method:
+ **Method:**
+`POST`
   
-<_The request type_>
+**URL Params**
+None
 
-`GET` | `POST` | `DELETE` | `PUT`
-  
-## URL Params
+**Required:**
+POST request only on this API Endpoint
 
-<_If URL params exist, specify them in accordance with name mentioned in URL section. Separate into optional and required. Document data constraints._> 
+**Data Params**
+``
 
-### Required:
+**Success Response:**
+Code: 200 
+Content: `{'success': True, 'message': ''}`
 
-`id=[integer]`
+**Failure Response:**
+None
 
-**Optional:**
+**Error Response:**
+Code: 401 UNAUTHORIZED 
+Content: `{ error : "" }`
 
-`photo_id=[alphanumeric]`
+**Sample Call:**
 
-## Data Params
-
-<_If making a post request, what should the body payload look like? URL Params rules apply here too._>
-
-## Success Response:
-  
-<_What should the status code be on success and is there any returned data? This is useful when people need to to know what their callbacks should expect!_>
-
-* **Code:** 200 <br />
-  **Content:** `{ id : 12 }`
- 
-## Error Response:
-
-<_Most endpoints will have many ways they can fail. From unauthorized access, to wrongful parameters etc. All of those should be liste d here. It might seem repetitive, but it helps prevent assumptions from being made where they should be._>
-
-* **Code:** 401 UNAUTHORIZED <br />
-  **Content:** `{ error : "Log in" }`
-
-OR
-
-* **Code:** 422 UNPROCESSABLE ENTRY <br />
-  **Content:** `{ error : "Email Invalid" }`
-
-## Sample Call:
-
-<_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
-
-## Notes:
-
-<_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
+```javascript
+  $.ajax({
+    url: "/",
+    dataType: "json",
+    data: JSON.stringify({ '':''}),
+    type : "POST",
+    success : function(r) {
+      console.log(r);
+    }
+  });
+```
